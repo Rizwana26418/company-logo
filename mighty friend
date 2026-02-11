@@ -1,0 +1,29 @@
+def solve():
+    n, k = map(int, input().split())
+    arr = list(map(int, input().split()))
+
+    motu = arr[::2]
+    tomu = arr[1::2]
+
+    motu_sum = sum(motu)
+    tomu_sum = sum(tomu)
+
+    motu_sorted = sorted(motu, reverse=True)
+    tomu_sorted = sorted(tomu)
+
+    swaps = min(k, min(len(motu_sorted), len(tomu_sorted)))
+    for i in range(swaps):
+        if motu_sorted[i] > tomu_sorted[i]:
+            motu_sum -= motu_sorted[i]
+            motu_sum += tomu_sorted[i]
+            tomu_sum -= tomu_sorted[i]
+            tomu_sum += motu_sorted[i]
+
+    if tomu_sum > motu_sum:
+        print("YES")
+    else:
+        print("NO")
+
+t = int(input())
+for _ in range(t):
+    solve()
